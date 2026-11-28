@@ -1,4 +1,5 @@
 # Logs
+.env
 logs
 *.log
 npm-debug.log*
@@ -25,3 +26,4 @@ tsconfig.tsbuildinfo
 *.njsproj
 *.sln
 *.sw?
+client/.tanstack

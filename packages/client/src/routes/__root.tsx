@@ -1,10 +1,16 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { createRootRoute, Outlet } from '@tanstack/react-router';
+import { FormDevtoolsPanel } from "@tanstack/react-form-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
+import { createRootRoute, Outlet } from "@tanstack/react-router";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { TableDevtoolsPanel } from "@tanstack/react-table-devtools";
+
+import PageTransition from "@/PageTransition";
 const RootLayout = () => (
   <>
-    <Outlet />
+    <PageTransition>
+      <Outlet />
+    </PageTransition>
     <TanStackDevtools
       plugins={[
         {
@@ -12,12 +18,20 @@ const RootLayout = () => (
           render: <ReactQueryDevtoolsPanel />,
         },
         {
+          name: "Form",
+          render: <FormDevtoolsPanel />,
+        },
+        {
+          name: "Table",
+          render: <TableDevtoolsPanel />,
+        },
+        {
           name: "Router",
           render: <TanStackRouterDevtoolsPanel />,
-        }
+        },
       ]}
     />
   </>
-)
+);
 
 export const Route = createRootRoute({ component: RootLayout });

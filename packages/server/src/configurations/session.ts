@@ -1,6 +1,7 @@
-import session from "express-session";
 import MongoStore from "connect-mongo";
-import { type Env } from "#/configurations/env";
+import session from "express-session";
+
+import { type Env } from "@/configurations/env";
 const sessionConfig = (env: Env) => {
   const sessionStore = MongoStore.create({
     mongoUrl: env.DB_URI,
